@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FishAI — Klasifikasi Ikan Akuarium</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Sora:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+
+<!-- ambient bubbles -->
+<div class="bubbles" aria-hidden="true">
+  <span></span><span></span><span></span><span></span><span></span>
+  <span></span><span></span><span></span><span></span><span></span>
+</div>
+
+<header class="site-header">
+  <div class="wrap">
+    <div class="brand">
+      <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <path d="M4 20c4-8 12-12 20-8 4 2 8 6 12 8-4 2-8 6-12 8-8 4-16 0-20-8z" fill="#4DE8C4"/>
+        <circle cx="14" cy="17" r="1.6" fill="#062B3F"/>
+      </svg>
+      <span class="brand-name">FishAI</span>
+    </div>
+    <nav>
+      <a href="#coba">Coba Sistem</a>
+      <a href="#tentang">Tentang</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero-v2">
+  <div class="wrap hero-v2-grid">
+    <div class="hero-v2-copy">
+      <span class="hero-badge">✨ AI-Powered Species Recognition</span>
+      <h1>Klasifikasi Ikan Akuarium dengan <span class="highlight">ResNet50V2</span></h1>
+      <p class="hero-v2-sub">Identifikasi spesies ikan akuarium secara otomatis menggunakan Deep Learning. Akurasi tinggi, hasil instan, dan mudah digunakan.</p>
+      <div class="hero-v2-actions">
+        <a href="#coba" class="btn-primary-light">⚡ Coba Sekarang</a>
+        <a href="#tentang" class="btn-ghost-light">Pelajari Lebih Lanjut</a>
+      </div>
+    </div>
+
+    <div class="hero-v2-visual">
+      <div class="visual-card">
+        <span class="visual-icon-tl">⚡</span>
+        <svg class="visual-fish" viewBox="0 0 64 64" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M6 32c6-13 20-20 32-13 6 3 12 9 18 13-6 4-12 10-18 13-12 7-26 0-32-13z" fill="#4DE8C4"/>
+          <circle cx="24" cy="27" r="2.6" fill="#062B3F"/>
+        </svg>
+        <p class="visual-title">AI Recognition</p>
+        <p class="visual-sub">Ready to Scan</p>
+        <span class="visual-icon-bl">🎯</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="wrap">
+    <div class="stats-row">
+      <div class="stat-card">
+        <span class="stat-icon">◎</span>
+        <span class="stat-num">13</span>
+        <span class="stat-label">Spesies</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">✓</span>
+        <span class="stat-num">98%</span>
+        <span class="stat-label">Akurasi</span>
+      </div>
+      <div class="stat-card">
+        <span class="stat-icon">⚡</span>
+        <span class="stat-num">&lt;1s</span>
+        <span class="stat-label">Waktu Proses</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<main>
+  <section class="panel" id="coba">
+    <div class="wrap">
+
+      <div class="panel-heading">
+        <p class="eyebrow">Coba Sistem Kami</p>
+        <h2>Unggah Foto Ikan Akuariummu</h2>
+        <p class="muted">Unggah foto ikan akuarium kamu dan lihat bagaimana sistem kami mengidentifikasi spesiesnya dengan akurasi tinggi.</p>
+      </div>
+
+      <div class="upload-card-single">
+        <form id="upload-form">
+          <label class="dropzone" id="dropzone" for="file-input">
+            <input type="file" id="file-input" name="file" accept=".jpg,.jpeg,.png" hidden>
+            <div id="dropzone-content">
+              <svg width="40" height="40" viewBox="0 0 24 24" fill="none">
+                <path d="M12 16V4M12 4L7 9M12 4l5 5" stroke="#0E4F5C" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+                <path d="M4 16v2a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-2" stroke="#0E4F5C" stroke-width="1.8" stroke-linecap="round"/>
+              </svg>
+              <p><strong>Klik untuk unggah</strong> atau seret gambar ke sini</p>
+              <span class="dropzone-hint">Format: JPG, PNG, JPEG (Maks. 10MB)</span>
+            </div>
+            <img id="preview-img" src="" alt="Preview" hidden>
+          </label>
+
+          <button type="submit" id="submit-btn" disabled>Analisis Foto</button>
+        </form>
+
+        <p id="error-msg" class="error-msg" hidden></p>
+      </div>
+
+      <div class="result-section" id="result-card" hidden>
+        <div id="loading" class="loading" hidden>
+          <div class="loader"></div>
+          <p>Menganalisis pola sirip dan warna...</p>
+        </div>
+
+        <div id="result-content" class="result-grid" hidden>
+          <div class="preview-col">
+            <p class="result-col-title">Preview Gambar</p>
+            <img id="result-preview-img" src="" alt="Foto yang diunggah">
+          </div>
+
+          <div class="prediction-col">
+            <p class="result-col-title">Hasil Prediksi</p>
+
+            <div class="pred-headline">
+              <span id="result-label">—</span>
+              <span id="confidence-value">0%</span>
+            </div>
+
+            <p id="result-description" class="description"></p>
+
+            <div id="all-predictions" class="all-predictions-list"></div>
+          </div>
+        </div>
+
+        <div class="result-actions">
+          <button type="button" id="analyze-again-btn" class="ghost-btn">Analisis Ulang</button>
+          <button type="button" id="reset-btn" class="primary-btn-sm">Unggah Gambar Lain</button>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section class="panel-tentang" id="tentang">
+    <div class="wrap">
+      <p class="eyebrow">Tentang Model</p>
+      <h2>Dilatih di atas ResNet50V2</h2>
+      <p class="muted">Model menggunakan pendekatan transfer learning dari ResNet50V2 yang dilatih ulang (fine-tuned) khusus untuk mengenali 13 spesies ikan akuarium populer, dari ikan air tawar seperti Guppy hingga ikan karang seperti Angelfish dan Yellow Tang.</p>
+
+      <div class="method-chips">
+        <div class="method-chip">
+          <span class="chip-label">Metode</span>
+          <span class="chip-value">Deep Learning — CNN Transfer Learning</span>
+        </div>
+        <div class="method-chip">
+          <span class="chip-label">Arsitektur</span>
+          <span class="chip-value">ResNet50V2</span>
+        </div>
+        <div class="method-chip">
+          <span class="chip-label">Framework Training</span>
+          <span class="chip-value">TensorFlow / Keras (Google Colab)</span>
+        </div>
+        <div class="method-chip">
+          <span class="chip-label">Framework Web</span>
+          <span class="chip-value">Flask (Python)</span>
+        </div>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-grid">
+    <div class="footer-brand">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 40 40" fill="none" xmlns="http://www.w3.org/2000/svg">
+          <path d="M4 20c4-8 12-12 20-8 4 2 8 6 12 8-4 2-8 6-12 8-8 4-16 0-20-8z" fill="#4DE8C4"/>
+          <circle cx="14" cy="17" r="1.6" fill="#062B3F"/>
+        </svg>
+        <span class="brand-name">FishAI</span>
+      </div>
+      <p class="muted">Sistem klasifikasi ikan akuarium berbasis kecerdasan buatan.</p>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-col-title">Navigasi</p>
+      <a href="#coba">Coba Sistem</a>
+      <a href="#tentang">Tentang</a>
+    </div>
+
+    <div class="footer-col">
+      <p class="footer-col-title">Informasi Teknis</p>
+      <p><span class="muted">Arsitektur:</span> ResNet50V2 (Transfer Learning)</p>
+      <p><span class="muted">Framework Model:</span> TensorFlow / Keras</p>
+      <p><span class="muted">Framework Web:</span> Flask (Python)</p>
+      <p><span class="muted">Jumlah Kelas:</span> 13 spesies</p>
+      <p><span class="muted">Akurasi Validasi:</span> ±96%</p>
+    </div>
+  </div>
+</footer>
+
+<script src="{{ url_for('static', filename='js/script.js') }}"></script>
+</body>
+</html>
